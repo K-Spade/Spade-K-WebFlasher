@@ -35,6 +35,17 @@
       "note": "Las revisiones 2.0 y 2.1 pueden diferir en periféricos. Elige la correcta.",
       "releases": [
         {
+          "version": "MK SIGNAL v1.90 · DIV V2.1",
+          "eraseAll": true,
+          "parts": [
+            {
+              "path": "firmware/ESP32_DIV_V2.1/ESP32-DIV-1.7.2-stable-by_MK_SIGNAL_v1.90-DIV-V2.1-full.bin",
+              "offset": "0x0",
+              "sha256": "146044dd91425a28c0361142f7b01c8be90de7ef402ff7fc9ebc207f27cfcefe"
+            }
+          ]
+        },
+        {
           "version": "MK SIGNAL v1.81 · DIV V2.1",
           "eraseAll": true,
           "parts": [
@@ -55,6 +66,17 @@
       "description": "Equipo ESP32-DIV con pantalla y mandos; revisión 2.0.",
       "note": "Las revisiones 2.0 y 2.1 pueden diferir en periféricos. Elige la correcta.",
       "releases": [
+        {
+          "version": "MK SIGNAL v1.90 · DIV V2",
+          "eraseAll": true,
+          "parts": [
+            {
+              "path": "firmware/ESP32_DIV_2.0/ESP32-DIV-1.7.2-stable-by_MK_SIGNAL_v1.90-DIV-V2-full.bin",
+              "offset": "0x0",
+              "sha256": "85a3dfe4f05c0de2ffc1c914ef0ca0b91602642c7a09c33fc78431a13f5eaf51"
+            }
+          ]
+        },
         {
           "version": "MK SIGNAL · DIV V2",
           "eraseAll": true,

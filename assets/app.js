@@ -82,7 +82,7 @@ function selectDevice(device){
   $('selectedName').textContent=device.name;$('selectedFamily').textContent=`${device.chip} / ${t('hardware')}`;$('selectedDescription').textContent=deviceText(device.id,0)||device.description;
   $('selectedIndex').textContent=`${String(state.config.devices.indexOf(device)+1).padStart(2,'0')} / ${String(state.config.devices.length).padStart(2,'0')}`;
   $('deviceNotice').textContent=deviceText(device.id,1)||device.note||'';$('deviceNotice').hidden=!$('deviceNotice').textContent;viewer.setDevice(device.id);renderDeviceDetails();
-  $('releaseSelect').replaceChildren();if(releases().length)releases().forEach((r,i)=>$('releaseSelect').add(new Option(r.version,String(i))));else $('releaseSelect').add(new Option(t('noFirmware'),''));
+  $('releaseSelect').replaceChildren();if(releases().length){releases().forEach((r,i)=>$('releaseSelect').add(new Option(r.version,String(i))));$('releaseSelect').value='0';}else $('releaseSelect').add(new Option(t('noFirmware'),''));
   $('confirmFlash').checked=false;renderRelease();renderDevices();setProgress(0,device.downloadOnly?(releases().length?'progressDownloadReady':'progressDownloadOnly'):releases().length?'progressChoose':'progressWaiting');
 }
 function renderRelease(){

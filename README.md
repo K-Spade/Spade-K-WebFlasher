@@ -4,13 +4,13 @@ WebFlasher estático para nueve modelos Spade K. El navegador descarga el firmwa
 
 ## Estado de la entrega
 
-Hay ocho imágenes completas de fábrica para ESP32 (siete modelos ESP32 clásico y TamaFi con ESP32-S3) y dos firmwares BW16. Las ocho de ESP32 se escriben en `0x0` y borran la memoria flash y los ajustes. No sustituyas el firmware de ESP32-DIV 2.0 por el de V2.1. Los BW16 se escriben por Web Serial con el protocolo Ameba: el cargador se carga en RAM y después se graban las imágenes km0 (`0x08000000`), km4 (`0x08004000`) e image2 (`0x08006000`). El catálogo, las direcciones, los nombres de descarga y los hashes están en `devices.json`; cada carpeta de `firmware/` documenta su versión.
+Hay diez imágenes completas de fábrica para ESP32 (ocho modelos; ESP32-DIV V2.1 y 2.0 conservan una versión anterior) y dos firmwares BW16. Las diez de ESP32 se escriben en `0x0` y borran la memoria flash y los ajustes. No sustituyas el firmware de ESP32-DIV 2.0 por el de V2.1. Los BW16 se escriben por Web Serial con el protocolo Ameba: el cargador se carga en RAM y después se graban las imágenes km0 (`0x08000000`), km4 (`0x08004000`) e image2 (`0x08006000`). El catálogo, las direcciones, los nombres de descarga y los hashes están en `devices.json`; cada carpeta de `firmware/` documenta su versión.
 
 | Dispositivo | Firmware disponible |
 | --- | --- |
 | RF-CLOWN V2 | MK SIGNAL V2.2 Stable |
-| ESP32-DIV V2.1 | MK SIGNAL v1.81 |
-| ESP32-DIV 2.0 | MK SIGNAL · DIV V2 (basado en ESP32-DIV 1.7.2 stable) |
+| ESP32-DIV V2.1 | MK SIGNAL v1.90 · DIV V2.1 (v1.81 disponible) |
+| ESP32-DIV 2.0 | MK SIGNAL v1.90 · DIV V2 (versión anterior disponible) |
 | nRFBOX V3 | MK SIGNAL V1.71 Stable |
 | Marauder V8 | MK SIGNAL v2, `6bcca6f` |
 | Marauder Mini V3 | MK SIGNAL v2, `4b59659` |
