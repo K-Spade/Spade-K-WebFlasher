@@ -7,7 +7,7 @@
 
 | Versión | Archivo | Tamaño | SHA-256 |
 | --- | --- | --- | --- |
-| MK_GH0ST3CH netcat 0 · V1.01 | `MK_GH0ST3CH_netcat_0_V1.01_TamaFi_V2.bin` | 1650752 bytes | `e0c55ca79e9fb6c28538a783bcb89c82dafc8562b0b87843780d86f09484a19b` |
+| MK_GH0ST3CH netcat 0 · V1.01 | `MK_GH0ST3CH_netcat_0_V1.01_TamaFi_V2.bin` | 1709600 bytes | `1216cffde4799c4d7861d4bcb1cdf16b783ba163a369bde88f2719c892aa6a52` |
 | MK_GH0ST3CH netcat 0 · V1.00 | `MK_GH0ST3CH_netcat_0_V1.00_TamaFi_V2.bin` | 16777216 bytes | `4796cd3bdb3410f112628a7389c17910bae96a26133fab35420f96a802cce529` |
 
 - Ambas son imágenes completas de fábrica para escribir en `0x0`.
