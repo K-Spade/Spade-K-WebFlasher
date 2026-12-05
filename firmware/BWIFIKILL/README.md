@@ -1,0 +1,32 @@
+# BWifiKill
+
+- Chip: Realtek RTL8720DN (AmebaD).
+- Placa: BW16 con pantalla de 1.8" y tres botones.
+- Estado: flasheo por Web Serial con el protocolo Ameba (`flashProtocol: "ameba"`).
+- USB-serial: CH340 en la mayoría de los kits BW16.
+
+## Modo de grabación
+
+1. Conecta el módulo por USB.
+2. Mantén pulsado **BOOT/BURN**.
+3. Pulsa **RST** y suelta **BOOT**.
+4. Elige el puerto en la web y pulsa **Iniciar flasheo**.
+
+## Imágenes comunes (`_common/`)
+
+| Archivo | Destino | Tamaño | SHA-256 |
+| --- | --- | --- | --- |
+| `imgtool_flashloader_amebad.bin` | RAM `0x82000` | 4688 bytes | `9307121385cb390dfd2da64da2c6c515f17b5a9556b3d04021487c9b9f220b55` |
+| `km0_boot_all.bin` | Flash `0x08000000` | 4500 bytes | `453c880307fc389009aa8a39c63da3d715b207ad797206c896cc691426daaa64` |
+| `km4_boot_all.bin` | Flash `0x08004000` | 4456 bytes | `05fbf808d43113eaf7c11b75091c986b817135f0c52eb9fa94bb9fe9f34b062c` |
+
+## Versión
+
+| Versión | Archivo | Destino | Tamaño | SHA-256 |
+| --- | --- | --- | --- | --- |
+| BWifiKill v0.2 | `BWifiKill-BW16-v0.2-km0_km4_image2.bin` | `0x08006000` | 897024 bytes | `767752321d19fe307e023975310171adbd81ac6ec8c48f434f450f925ec2bb64` |
+
+- El cargador se escribe en RAM y no forma parte de `parts`; se declara en `ameba.flashloader`.
+- El flasheo borra únicamente las regiones de las imágenes escritas.
+- El cargador y las imágenes km0/km4 proceden del cargador público de [peipeidev.cn](https://peipeidev.cn/) y del SDK AmebaD de Realtek. Confirma los derechos de redistribución antes de publicar Pages.
+- **Falta probar el flasheo en un BW16 físico** antes de ofrecerlo a usuarios finales.

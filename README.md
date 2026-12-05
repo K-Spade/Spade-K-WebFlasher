@@ -1,10 +1,10 @@
 # Spade K WebFlasher
 
-WebFlasher estático para nueve modelos Spade K. El navegador descarga el firmware desde este mismo sitio, comprueba su SHA-256 y, tras la autorización del usuario, flashea únicamente el puerto serie local con Web Serial. La interfaz está en español, inglés y chino simplificado. Los modelos 3D son ilustraciones, no réplicas para identificar la revisión de hardware.
+WebFlasher estático para diez modelos Spade K. El navegador descarga el firmware desde este mismo sitio, comprueba su SHA-256 y, tras la autorización del usuario, flashea únicamente el puerto serie local con Web Serial. La interfaz está en español, inglés y chino simplificado. Los modelos 3D son ilustraciones, no réplicas para identificar la revisión de hardware.
 
 ## Estado de la entrega
 
-Hay once imágenes completas de fábrica para ESP32 (ocho modelos; ESP32-DIV V2.1, 2.0 y TamaFi conservan una versión anterior) y dos firmwares BW16. Las once de ESP32 se escriben en `0x0` y borran la memoria flash y los ajustes. No sustituyas el firmware de ESP32-DIV 2.0 por el de V2.1. Los BW16 se escriben por Web Serial con el protocolo Ameba: el cargador se carga en RAM y después se graban las imágenes km0 (`0x08000000`), km4 (`0x08004000`) e image2 (`0x08006000`). El catálogo, las direcciones, los nombres de descarga y los hashes están en `devices.json`; cada carpeta de `firmware/` documenta su versión.
+Hay once imágenes completas de fábrica para ESP32 (ocho modelos; ESP32-DIV V2.1, 2.0 y TamaFi conservan una versión anterior) y dos dispositivos BW16 (R4TKN y BWifiKill). Las once de ESP32 se escriben en `0x0` y borran la memoria flash y los ajustes. No sustituyas el firmware de ESP32-DIV 2.0 por el de V2.1. Los BW16 se escriben por Web Serial con el protocolo Ameba: el cargador se carga en RAM y después se graban las imágenes km0 (`0x08000000`), km4 (`0x08004000`) e image2 (`0x08006000`). El catálogo, las direcciones, los nombres de descarga y los hashes están en `devices.json`; cada carpeta de `firmware/` documenta su versión.
 
 | Dispositivo | Firmware disponible |
 | --- | --- |
@@ -16,11 +16,12 @@ Hay once imágenes completas de fábrica para ESP32 (ocho modelos; ESP32-DIV V2.
 | Marauder Mini V3 | MK SIGNAL v2, `4b59659` |
 | NRF24_JAMMER (ESP32 DEV) | NRF-Jammer V1.0 |
 | TamaFi (ESP32-S3) | MK_GH0ST3CH netcat 0 · V1.01 (V1.00 disponible) |
-| BW16 (RTL8720DN) | BWifiKill v0.2 y R4TKN Firmware v2.1 (Web Serial, Ameba) |
+| R4TKN (RTL8720DN) | R4TKN Firmware v2.1 (Web Serial, Ameba) |
+| BWifiKill (RTL8720DN) | BWifiKill v0.2 (Web Serial, Ameba) |
 
-La validación automatizada comprueba la existencia de cada archivo, su SHA-256, la estructura de las imágenes de fábrica, el cargador Ameba y que no haya binarios sin registrar. **Falta una prueba de flasheo con placas físicas**; debe hacerse con cada revisión antes de ofrecer el sitio a usuarios finales. El flasheo de BW16 usa un cargador y unas imágenes de arranque comunes: pruébalo en un BW16 real antes de publicar.
+La validación automatizada comprueba la existencia de cada archivo, su SHA-256, la estructura de las imágenes de fábrica, el cargador Ameba y que no haya binarios sin registrar. **Falta una prueba de flasheo con placas físicas**; debe hacerse con cada revisión antes de ofrecer el sitio a usuarios finales. El flasheo de R4TKN y BWifiKill usa un cargador y unas imágenes de arranque comunes: pruébalo en un BW16 real antes de publicar.
 
-## Flashear un BW16
+## Flashear un BW16 (R4TKN o BWifiKill)
 
 1. Conecta el módulo por USB.
 2. Mantén pulsado **BOOT/BURN**, pulsa **RST** y suelta **BOOT**.
@@ -65,7 +66,7 @@ El binario de ESP32-DIV 2.0 está registrado en `firmware/ESP32_DIV_2.0/`. Su ve
 
 ## Dependencias y referencias
 
-`assets/vendor/esptool/bundle.js` incluye `esptool-js` v0.7.0 de Espressif (Apache 2.0; incluye `pako` bajo MIT/Zlib). `assets/vendor/three/` contiene Three.js v0.180.0 (MIT). Las licencias acompañan a los archivos. `assets/ameba.js` implementa el protocolo del cargador AmebaD (RTL8720DN) para Web Serial. El cargador y las imágenes de arranque de `firmware/BW16/_common/` proceden del cargador público de [peipeidev.cn](https://peipeidev.cn/) y del SDK AmebaD de Realtek; confirma los derechos de redistribución antes de publicar Pages. La estética y la lógica inicial se adaptaron del prototipo entregado por el cliente. Los modelos 3D se guiaron por sus fotos y por las referencias de [ESP32-DIV](https://github.com/cifertech/ESP32-DIV/wiki/Hardware), [nRFBOX](https://github.com/cifertech/nRFBox/wiki/Hardware), [RF-Clown](https://github.com/cifertech/RF-Clown) y [Marauder](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware).
+`assets/vendor/esptool/bundle.js` incluye `esptool-js` v0.7.0 de Espressif (Apache 2.0; incluye `pako` bajo MIT/Zlib). `assets/vendor/three/` contiene Three.js v0.180.0 (MIT). Las licencias acompañan a los archivos. `assets/ameba.js` implementa el protocolo del cargador AmebaD (RTL8720DN) para Web Serial. El cargador y las imágenes de arranque de `firmware/R4TKN/_common/` y `firmware/BWIFIKILL/_common/` proceden del cargador público de [peipeidev.cn](https://peipeidev.cn/) y del SDK AmebaD de Realtek; confirma los derechos de redistribución antes de publicar Pages. La estética y la lógica inicial se adaptaron del prototipo entregado por el cliente. Los modelos 3D se guiaron por sus fotos y por las referencias de [ESP32-DIV](https://github.com/cifertech/ESP32-DIV/wiki/Hardware), [nRFBOX](https://github.com/cifertech/nRFBox/wiki/Hardware), [RF-Clown](https://github.com/cifertech/RF-Clown) y [Marauder](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware).
 
 Documentación de [GitHub Pages con workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) y de [Web Serial](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API).
 
@@ -99,9 +100,9 @@ Documentación de [GitHub Pages con workflows](https://docs.github.com/en/pages/
 
 `parts` 表示同一次烧录需要的多个文件，不同固件版本必须各放一条 `releases`，不能混进同一个 `parts`。ESP32 完整工厂镜像只有确认地址为 `0x0` 且需要清空 Flash 时才设置 `eraseAll: true`；应用镜像与分片镜像按原作者说明填写。
 
-BW16 现在通过 `flashProtocol: "ameba"` 网页烧录：`ameba.flashloader` 是写入 RAM `0x82000` 的 Ameba 加载器，`parts` 按 `offset` 相对 `0x08000000` 写入 km0（`0x0`）、km4（`0x4000`）和 image2（`0x6000`），每个文件的 SHA-256 都会在写入前校验。三个引导文件位于 `firmware/BW16/_common/`，两个版本共用；新增 BW16 固件时，把 image2 放进 `firmware/BW16/` 下新的 ASCII 子目录（不能有空格），沿用共用引导文件并登记 `releases`，再运行 `npm run check`、`npm run build`。
+R4TKN 和 BWifiKill 现在各自作为独立设备，通过 `flashProtocol: "ameba"` 网页烧录：`ameba.flashloader` 是写入 RAM `0x82000` 的 Ameba 加载器，`parts` 按 `offset` 相对 `0x08000000` 写入 km0（`0x0`）、km4（`0x4000`）和 image2（`0x6000`），每个文件的 SHA-256 都会在写入前校验。引导文件分别位于 `firmware/R4TKN/_common/` 和 `firmware/BWIFIKILL/_common/`，每个设备保留自己的 image2 版本；新增同款固件时，把 image2 放进对应设备目录并登记 `releases`，再运行 `npm run check`、`npm run build`。
 
-## BW16 烧录模式
+## BW16 烧录模式（R4TKN / BWifiKill）
 
 1. 用 USB 连接 BW16 模块。
 2. 按住 **BOOT/BURN** 键不放。

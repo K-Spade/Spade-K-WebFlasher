@@ -7,7 +7,8 @@ const materials = {
   face:mat(0x18221b,{roughness:.72,metalness:.08}),recess:mat(0x080c0a,{roughness:.9}),
   metal:mat(COLORS.metal,{metalness:.72}),screw:mat(0x626c67,{roughness:.48,metalness:.65}),
   gold:mat(COLORS.gold,{metalness:.72}),green:mat(COLORS.green,{emissive:0x1e5b18,emissiveIntensity:.3}),
-  glass:mat(COLORS.glass,{metalness:.35,roughness:.17}),button:mat(0x353d36,{roughness:.68}),red:mat(0x9c3c2f,{roughness:.62})
+  glass:mat(COLORS.glass,{metalness:.35,roughness:.17}),button:mat(0x353d36,{roughness:.68}),red:mat(0x9c3c2f,{roughness:.62}),
+  white:mat(0xe6e3da,{roughness:.62,metalness:.05})
 };
 const sharedMaterials=new Set(Object.values(materials));
 
@@ -246,11 +247,12 @@ function marauder(g,mini) {
 }
 
 // Display-only interpretation of the owner's BW16 board photo.
-function bw16(g) {
+function bw16(g, lines, whiteButtons = false) {
   const redPCB=mat(0x8c2632,{roughness:.73,metalness:.12});
   const bluePCB=mat(0x17455b,{roughness:.67,metalness:.16});
   const frame=mat(0xb7c7bd,{roughness:.5,metalness:.2});
   const ribbon=mat(0xa67b28,{roughness:.56,metalness:.35});
+  const cap=whiteButtons?materials.white:materials.black;
   roundedBox(g,2.35,2.85,.12,0,0,0,redPCB,.12);
   roundedBox(g,2.27,2.77,.014,0,0,.07,redPCB,.1);
   // Blue display PCB mounted above the red carrier.
@@ -261,7 +263,7 @@ function bw16(g) {
   }
   // Pale screen surround and dark glass with the site's green display style.
   roundedBox(g,1.69,2.31,.065,-.23,.06,.202,frame,.045);
-  screen(g,1.49,2.1,-.23,.06,.237,['BW16','RTL8720DN','SPADE K','FIRMWARE','READY']);
+  screen(g,1.49,2.1,-.23,.06,.237,lines);
   // Exposed orange ribbon and the display's bottom PCB marking.
   box(g,.77,.17,.023,-.23,-1.123,.183,ribbon);
   for(let i=0;i<10;i++)box(g,.012,.15,.007,-.57+i*.075,-1.123,.199,materials.gold);
@@ -275,8 +277,8 @@ function bw16(g) {
     for(const dx of [-.11,.11])for(const dy of [-.16,.16])box(g,.052,.087,.018,.91+dx,y+dy,.095,materials.metal);
     roundedBox(g,.35,.35,.05,.91,y,.135,materials.metal,.025);
     for(const dx of [-.12,.12])for(const dy of [-.12,.12])faceDisc(g,.025,.012,.91+dx,y+dy,.17,materials.screw,12);
-    faceDisc(g,.103,.12,.91,y,.219,materials.black,24);
-    faceDisc(g,.092,.008,.91,y,.284,materials.button,24);
+    faceDisc(g,.103,.12,.91,y,.219,cap,24);
+    faceDisc(g,.092,.008,.91,y,.284,cap,24);
     line(g,[[.77,y-.23,.083],[.71,y-.23,.083],[.71,y-.38,.083],[.79,y-.44,.083]],0xb26a56,.45);
   }
   // Small side switch and lower connector, as visible in the reference.
@@ -350,7 +352,8 @@ export function createViewer(stage,host) {
     else if(id==='NRF24_JAMMER')nrf24Jammer(model);
     else if(id==='MARAUDER_V8')marauder(model,false);
     else if(id==='MARAUDER_MINI_V3')marauder(model,true);
-    else if(id==='BW16')bw16(model);
+    else if(id==='R4TKN')bw16(model,['R4TKN FIRMWARE V2','SISTEMA','HACKER','','PREV   OK   NEXT'],true);
+    else if(id==='BWIFIKILL')bw16(model,['BWifiKill 1/4','Sistema','WiFi','Deauth','UP/DOWN  OK'],true);
     else if(id==='TAMAFI')tamafi(model);
     else {plate(model,1.45,2.65,.14);label(model,'SPADE K',1,.22,0,0,.11);}
     rx=-.16;ry=-.32;
