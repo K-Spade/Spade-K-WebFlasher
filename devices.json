@@ -162,6 +162,17 @@
       "note": "Comprueba que la placa sea ESP32 DEV y que la revisión coincida con el firmware.",
       "releases": [
         {
+          "version": "MK SIGNAL NRF24 Jammer 1.26",
+          "eraseAll": true,
+          "parts": [
+            {
+              "path": "firmware/NRF24_JAMMER/MK_SIGNAL_NRF24_Jammer_1.26.bin",
+              "offset": "0x0",
+              "sha256": "f27a298eda2577b24164da9bfe84001352ff564a206c18b1b6a61ff19f2a64d2"
+            }
+          ]
+        },
+        {
           "version": "NRF-Jammer V1.0",
           "eraseAll": true,
           "parts": [

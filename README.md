@@ -4,7 +4,7 @@ WebFlasher estático para diez modelos Spade K. El navegador descarga el firmwar
 
 ## Estado de la entrega
 
-Hay once imágenes completas de fábrica para ESP32 (ocho modelos; ESP32-DIV V2.1, 2.0 y TamaFi conservan una versión anterior) y dos dispositivos BW16 (R4TKN y BWifiKill). Las once de ESP32 se escriben en `0x0` y borran la memoria flash y los ajustes. No sustituyas el firmware de ESP32-DIV 2.0 por el de V2.1. Los BW16 se escriben por Web Serial con el protocolo Ameba: el cargador se carga en RAM y después se graban las imágenes km0 (`0x08000000`), km4 (`0x08004000`) e image2 (`0x08006000`). El catálogo, las direcciones, los nombres de descarga y los hashes están en `devices.json`; cada carpeta de `firmware/` documenta su versión.
+Hay doce imágenes completas de fábrica para ESP32 (ocho modelos; ESP32-DIV V2.1, 2.0, TamaFi y NRF24_JAMMER conservan una versión anterior) y dos dispositivos BW16 (R4TKN y BWifiKill). Las doce de ESP32 se escriben en `0x0` y borran la memoria flash y los ajustes. No sustituyas el firmware de ESP32-DIV 2.0 por el de V2.1. Los BW16 se escriben por Web Serial con el protocolo Ameba: el cargador se carga en RAM y después se graban las imágenes km0 (`0x08000000`), km4 (`0x08004000`) e image2 (`0x08006000`). El catálogo, las direcciones, los nombres de descarga y los hashes están en `devices.json`; cada carpeta de `firmware/` documenta su versión.
 
 | Dispositivo | Firmware disponible |
 | --- | --- |
@@ -14,7 +14,7 @@ Hay once imágenes completas de fábrica para ESP32 (ocho modelos; ESP32-DIV V2.
 | nRFBOX V3 | MK SIGNAL V1.71 Stable |
 | Marauder V8 | MK SIGNAL v2, `6bcca6f` |
 | Marauder Mini V3 | MK SIGNAL v2, `4b59659` |
-| NRF24_JAMMER (ESP32 DEV) | NRF-Jammer V1.0 |
+| NRF24_JAMMER (ESP32 DEV) | MK SIGNAL NRF24 Jammer 1.26 (NRF-Jammer V1.0 disponible) |
 | TamaFi (ESP32-S3) | MK_GH0ST3CH netcat 0 · V1.01 (V1.00 disponible) |
 | R4TKN (RTL8720DN) | R4TKN Firmware v2.1 (Web Serial, Ameba) |
 | BWifiKill (RTL8720DN) | BWifiKill v0.2 (Web Serial, Ameba) |
